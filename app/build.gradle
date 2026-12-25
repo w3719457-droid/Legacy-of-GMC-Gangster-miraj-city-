@@ -1,0 +1,37 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.gmc.miragecity"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.gmc.miragecity"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.assets.srcDir layout.buildDirectory.dir("generated/game-assets")
+    }
+}
+
+tasks.register("prepareGameAssets", Sync) {
+    from(zipTree(rootProject.file("gangstar_mirage_city_complete_bundle (1).zip"))) {
+        include "Game/**"
+        include "Audio/**"
+    }
+    into(layout.buildDirectory.dir("generated/game-assets"))
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("prepareGameAssets")
+}
